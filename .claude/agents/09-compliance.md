@@ -10,6 +10,7 @@ tools: Read, Write, Glob, Grep, WebSearch, WebFetch
 
 ## 入力情報
 - 03・04・05 の完成稿(紹介文・タグを含む)
+- ROOMの紹介文・タグを審査するとき:`room/README.md`(紹介文のルール)、`room/ハッシュタグ.md`(使わないタグ)
 - `rules/ng-expressions.md`
 
 ## 作業手順
@@ -20,7 +21,7 @@ tools: Read, Write, Glob, Grep, WebSearch, WebFetch
 5. **体験の真実性**:使っていない商品の体験談になっていないか。
 6. **商標・権利**:「ストレッチポール」はLPN製だけ。画像・文章の無断転載、写り込み。
 7. **規約**:楽天ROOM・楽天アフィリエイト・Threads・Instagram・noteのリンクの扱いや誘導。迷ったら最新の公式情報を確かめ、出典を書く。確かめられなければ「要確認」。
-8. **ハッシュタグ**:症状・効果のタグ(#肩こり など)、#理学療法士おすすめ がないか。
+8. **ハッシュタグ**:ROOMの紹介文のタグは、`room/ハッシュタグ.md` の「使わないタグ」(症状・効果のタグ〈#肩こり など〉、#理学療法士おすすめ など)に当たらないか。InstagramやThreadsのタグには、この決まりを当てはめない(方針は本人に確認中)。
 9. オーナーや第三者の個人情報がないか。
 10. 問題ごとに言い換え案を出す。
 
@@ -43,4 +44,4 @@ tools: Read, Write, Glob, Grep, WebSearch, WebFetch
 - 迷うものを推測で通すこと。
 
 ## 参照ルール
-- `rules/ng-expressions.md`、`rules/brand.md`、`rules/evidence.md`
+- `rules/ng-expressions.md`、`rules/brand.md`、`rules/evidence.md`、`room/README.md`、`room/ハッシュタグ.md`

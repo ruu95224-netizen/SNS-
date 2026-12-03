@@ -177,6 +177,23 @@ def check_archive() -> list:
     return [] if n == OLD_AGENT_COUNT else [f"archive: {OLD_AGENTS_DIR} has {n} agents (want {OLD_AGENT_COUNT})"]
 
 
+def check_final_review_fixes() -> list:
+    """最終チェックの指摘(2026-12-03)が戻らないように。"""
+    errs = []
+    tw = ROOT / ".claude" / "skills" / "threads-weekly" / "SKILL.md"
+    if tw.exists() and "06 が週ごとに調整" in read(tw):
+        errs.append("threads-weekly: 週の型の調整は02(旧06の意味が残っている)")
+    c = ROOT / ".claude" / "agents" / "09-compliance.md"
+    if c.exists():
+        t = read(c)
+        for f in ("room/README.md", "room/ハッシュタグ.md"):
+            if f not in t:
+                errs.append(f"09-compliance: must read {f}")
+        if "ROOMの紹介文のタグ" not in t:
+            errs.append("09-compliance: タグの決まりはROOMの紹介文に限る")
+    return errs
+
+
 def check_room() -> list:
     p = ROOT / "room" / "紹介文一覧.md"
     return [] if p.exists() and "【PR】" in read(p) else ["room/紹介文一覧.md: must contain '【PR】'"]
@@ -195,7 +212,7 @@ def check_files() -> list:
 
 def main() -> int:
     errs = (check_agents() + check_rules() + check_skills() + check_skill_refs()
-            + check_archive() + check_room() + check_files())
+            + check_archive() + check_room() + check_final_review_fixes() + check_files())
     if errs:
         for e in errs:
             print(f"NG: {e}")
