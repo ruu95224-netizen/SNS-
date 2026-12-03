@@ -12,16 +12,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 AGENTS = [
-    "00-progress-manager", "01-market-research", "02-competitor-research",
-    "03-post-collection", "04-trend-research", "05-audience-analysis",
-    "06-theme-selection", "07-planning", "08-structure-design",
-    "09-hook-writer", "10-script-writer", "11-title-writer", "12-cta-design",
-    "13-script-review", "14-fact-check", "15-expression-check",
-    "16-material-collection", "17-image-generation", "18-diagram-design",
-    "19-subtitle-writer", "20-video-editing", "21-audio-adjustment",
-    "22-quality-check", "23-post-management", "24-caption-writer",
-    "25-comment-analysis", "26-metrics-analysis", "27-improvement-proposal",
+    "01-research", "02-planning", "03-threads-writer", "04-reel-writer",
+    "05-room-curator", "06-design", "07-review", "08-fact-check",
+    "09-compliance", "10-analytics",
 ]
+OLD_AGENTS_DIR = "archive/agents-28"
+OLD_AGENT_COUNT = 28
+LEADER = "00-progress-manager"
 AGENT_HEADINGS = [
     "## 目的", "## 入力情報", "## 作業手順", "## 出力形式",
     "## 完了条件", "## 引き継ぎ事項", "## やらないこと", "## 参照ルール",
@@ -30,7 +27,7 @@ RULES = [
     "brand.md", "tone.md", "ng-expressions.md", "ng-planning.md",
     "evidence.md", "metrics.md", "approval.md", "CHANGELOG.md",
 ]
-SKILLS = ["reel-production", "idea-generation", "planning-meeting", "rule-update", "threads-weekly", "all-hands-meeting"]
+SKILLS = ["reel-production", "idea-generation", "planning-meeting", "rule-update", "threads-weekly", "all-hands-meeting", "room-listing"]
 REEL_REQUIRED = [
     "★承認1", "★承認2", "★承認3", "不足情報",
     "承認なしで次の工程に進まない", "要確認",
@@ -40,7 +37,10 @@ TEMPLATES = [
     "handoff.md", "script.md", "canva-brief.md", "caption.md",
     "analysis.md", "idea.md", "meeting.md", "all-hands.md",
 ]
-OTHER_FILES = ["CLAUDE.md", "ideas/backlog.md", "projects/README.md", "meetings/README.md"]
+OTHER_FILES = [
+    "CLAUDE.md", "ideas/backlog.md", "projects/README.md", "meetings/README.md",
+    "room/紹介文一覧.md", "room/ハッシュタグ.md", "room/候補20点.md", "room/掲載一覧.md",
+]
 
 
 def read(path: Path) -> str:
@@ -93,18 +93,18 @@ def check_agents() -> list:
         p = d / f"{name}.md"
         if p.exists() and "templates/handoff.md" not in section_body(read(p), "## 出力形式"):
             errs.append(f"{name}: 出力形式 must require templates/handoff.md")
-    qc = d / "22-quality-check.md"
+    qc = d / "07-review.md"
     if qc.exists():
         body = section_body(read(qc), "## 入力情報")
-        for w in ("00", "24"):
+        for w in ("03", "04"):
             if w not in body:
-                errs.append(f"22-quality-check: 入力情報 must include {w}")
-    fc = d / "14-fact-check.md"
+                errs.append(f"07-review: 入力情報 must include {w}")
+    fc = d / "08-fact-check.md"
     if fc.exists():
         t = read(fc)
         for w in ("不明", "要確認"):
             if w not in t:
-                errs.append(f"14-fact-check: must mention '{w}'")
+                errs.append(f"08-fact-check: must mention '{w}'")
     return errs
 
 
@@ -150,6 +150,38 @@ def check_skills() -> list:
     return errs
 
 
+OLD_NUMBER = re.compile(
+    r"(?<![0-9０-９/:.\-])(1[1-9]|2[0-7])"
+    r"(?![0-9０-９人件時分日本点秒週月年回字個%:/.歳〜\-円行枚])"
+)
+
+
+def check_skill_refs() -> list:
+    """手順書が呼ぶ社員がすべて実在するか(旧28人の番号11〜27や、ない社員名が残っていないか)。"""
+    errs = []
+    allowed = set(AGENTS) | {LEADER}
+    for p in sorted((ROOT / ".claude" / "skills").glob("*/SKILL.md")):
+        text = read(p)
+        for ref in sorted(set(re.findall(r"\b\d\d-[a-z][a-z-]*[a-z]", text))):
+            if ref not in allowed:
+                errs.append(f"skill {p.parent.name}: unknown agent '{ref}'")
+        olds = sorted(set(OLD_NUMBER.findall(text)))
+        if olds:
+            errs.append(f"skill {p.parent.name}: old agent numbers {olds}")
+    return errs
+
+
+def check_archive() -> list:
+    d = ROOT / OLD_AGENTS_DIR
+    n = len(list(d.glob("[0-9][0-9]-*.md"))) if d.exists() else 0
+    return [] if n == OLD_AGENT_COUNT else [f"archive: {OLD_AGENTS_DIR} has {n} agents (want {OLD_AGENT_COUNT})"]
+
+
+def check_room() -> list:
+    p = ROOT / "room" / "紹介文一覧.md"
+    return [] if p.exists() and "【PR】" in read(p) else ["room/紹介文一覧.md: must contain '【PR】'"]
+
+
 def check_files() -> list:
     errs = []
     for t in TEMPLATES:
@@ -162,7 +194,8 @@ def check_files() -> list:
 
 
 def main() -> int:
-    errs = check_agents() + check_rules() + check_skills() + check_files()
+    errs = (check_agents() + check_rules() + check_skills() + check_skill_refs()
+            + check_archive() + check_room() + check_files())
     if errs:
         for e in errs:
             print(f"NG: {e}")
