@@ -1,0 +1,39 @@
+<template>
+  <style>
+    @font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Bold.ttf");font-weight:700}
+@font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Black.ttf");font-weight:900}
+    #root{position:absolute;inset:0;font-family:"Zen Maru Gothic";color:var(--navy)}
+.t{position:absolute;left:120px;right:192px;text-align:center;font-weight:900;line-height:1.35}
+.pill{display:inline-block;background:#3F7A5E;color:var(--ivory);font-weight:900;border-radius:999px;padding:12px 40px}
+    #when-fig{position:absolute;left:100px;top:500px;width:760px;height:740px}
+    #when-l1{top:300px;font-size:66px}
+    #when-chip{top:405px;font-size:48px}
+    #when-chip .pill{background:var(--navy)}
+  </style>
+  <div id="root" data-composition-id="when" data-width="1080" data-height="1920">
+    <svg id="when-fig" viewBox="180 200 800 760">
+      <rect x="560" y="560" width="400" height="26" rx="13" fill="#1F3A5F"/>
+      <rect x="900" y="586" width="26" height="360" rx="13" fill="#1F3A5F"/>
+      <path d="M700 560 L760 400 L900 400 L850 560 Z" fill="#8DBBA3" stroke="#1F3A5F" stroke-width="10" stroke-linejoin="round"/>
+      <rect x="640" y="548" width="220" height="16" rx="8" fill="#1F3A5F"/>
+      <rect x="250" y="440" width="40" height="300" rx="20" fill="#8DBBA3"/>
+      <rect x="250" y="700" width="260" height="36" rx="18" fill="#8DBBA3"/>
+      <rect x="360" y="736" width="30" height="200" rx="15" fill="#8DBBA3"/>
+      <rect x="300" y="430" width="170" height="290" rx="85" fill="#F7F3E8" stroke="#1F3A5F" stroke-width="12"/>
+      <path id="when-arm" d="M400 500 Q 480 620 650 545" stroke="#1F3A5F" stroke-width="32" stroke-linecap="round" fill="none"/>
+      <path d="M420 700 L620 700 L620 930" stroke="#1F3A5F" stroke-width="60" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="380" y="370" width="40" height="80" rx="20" fill="#1F3A5F" transform="rotate(25 400 440)"/>
+      <circle cx="445" cy="320" r="100" fill="#F7F3E8" stroke="#1F3A5F" stroke-width="12"/>
+      <circle cx="505" cy="315" r="10" fill="#1F3A5F"/>
+    </svg>
+    <div id="when-l1" class="t">昼休みと、仕事おわり。</div>
+    <div id="when-chip" class="t"><span class="pill">1日2回だけ</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#when-fig", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0);
+    tl.fromTo("#when-l1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.2);
+    tl.fromTo("#when-chip", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.8);
+    window.__timelines["when"] = tl;
+  </script>
+</template>

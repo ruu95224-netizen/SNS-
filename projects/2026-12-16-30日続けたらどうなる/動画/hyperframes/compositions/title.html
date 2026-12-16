@@ -1,0 +1,27 @@
+<template>
+  <style>
+    @font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Bold.ttf");font-weight:700}
+@font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Black.ttf");font-weight:900}
+    #root{position:absolute;inset:0;font-family:"Zen Maru Gothic";color:var(--navy)}
+.t{position:absolute;left:120px;right:192px;text-align:center;font-weight:900;line-height:1.35}
+.pill{display:inline-block;background:#3F7A5E;color:var(--ivory);font-weight:900;border-radius:999px;padding:12px 40px}
+    #title-pill{top:330px;font-size:54px}
+    #title-l1{top:470px;font-size:124px}
+    #title-l2{top:640px;font-size:124px}
+    #title-sub{top:860px;font-size:56px;color:#3F7A5E;font-weight:700}
+    #title-name{top:1150px;font-size:40px;font-weight:700;opacity:.8}
+  </style>
+  <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
+    <div id="title-pill" class="t"><span class="pill">30日つづけたら、どうなる?</span></div>
+    <div id="title-l1" class="t">首・肩の</div>
+    <div id="title-l2" class="t">ストレッチ</div>
+    <div id="title-sub" class="t">#1 デスクワークの人へ</div>
+    <div id="title-name" class="t">理学療法士ruru</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#title-sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.6);
+    tl.fromTo("#title-l2", { scale: 1 }, { scale: 1.06, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 0.3);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

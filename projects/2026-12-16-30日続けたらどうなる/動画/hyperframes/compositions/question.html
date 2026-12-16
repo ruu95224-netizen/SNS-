@@ -1,0 +1,25 @@
+<template>
+  <style>
+    @font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Bold.ttf");font-weight:700}
+@font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Black.ttf");font-weight:900}
+    #root{position:absolute;inset:0;font-family:"Zen Maru Gothic";color:var(--navy)}
+.t{position:absolute;left:120px;right:192px;text-align:center;font-weight:900;line-height:1.35}
+.pill{display:inline-block;background:#3F7A5E;color:var(--ivory);font-weight:900;border-radius:999px;padding:12px 40px}
+    #q-l1{top:480px;font-size:74px}
+    #q-l2{top:600px;font-size:74px}
+    #q-l2 em{font-style:normal;color:#3F7A5E}
+    #q-l3{top:820px;font-size:58px;font-weight:700}
+  </style>
+  <div id="root" data-composition-id="question" data-width="1080" data-height="1920">
+    <div id="q-l1" class="t">4週間つづけたら、</div>
+    <div id="q-l2" class="t">首の痛みは<em>どうなる?</em></div>
+    <div id="q-l3" class="t">研究の答えは、最後に。</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#q-l1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0);
+    tl.fromTo("#q-l2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.35);
+    tl.fromTo("#q-l3", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.2);
+    window.__timelines["question"] = tl;
+  </script>
+</template>
