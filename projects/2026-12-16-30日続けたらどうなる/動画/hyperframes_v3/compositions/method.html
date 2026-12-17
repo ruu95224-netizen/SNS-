@@ -15,21 +15,21 @@
 <div id="m-day" class="t" style="top:300px;font-size:44px"><span class="chip">DAY <span id="m-num">1</span></span></div>
 <div id="m-l1" class="t" style="top:400px;font-size:80px">1日<span class="y">2回</span>・週<span class="y">5日</span></div>
 <div id="m-row"><div id="m-w1" class="wk"><b>WEEK</b>1</div><div id="m-w2" class="wk"><b>WEEK</b>2</div><div id="m-w3" class="wk"><b>WEEK</b>3</div><div id="m-w4" class="wk"><b>WEEK</b>4</div></div>
-<div id="m-l2" class="t" style="top:820px;font-size:56px">ストレッチをした人たちと</div>
-<div id="m-l3" class="t" style="top:905px;font-size:56px">資料を読むだけの人たちを</div>
-<div id="m-l4" class="t g" style="top:990px;font-size:56px">比べました</div>
+<div id="m-l2" class="t" style="top:820px;font-size:56px">どちらも資料を読み、</div>
+<div id="m-l3" class="t" style="top:905px;font-size:56px">片方だけが<span class="g">ストレッチ</span>を</div>
+<div id="m-l4" class="t y" style="top:990px;font-size:56px">4週間つづけた</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#m-l1", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0);
-    tl.fromTo("#m-w1", { opacity: 0.25, scale: 0.85, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, scale: 1, backgroundColor: "#2E5F4B", duration: 0.35, ease: "back.out(2)" }, 1.05);
-    tl.fromTo("#m-w2", { opacity: 0.25, scale: 0.85, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, scale: 1, backgroundColor: "#2E5F4B", duration: 0.35, ease: "back.out(2)" }, 1.6);
-    tl.fromTo("#m-w3", { opacity: 0.25, scale: 0.85, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, scale: 1, backgroundColor: "#2E5F4B", duration: 0.35, ease: "back.out(2)" }, 2.1500000000000004);
-    tl.fromTo("#m-w4", { opacity: 0.25, scale: 0.85, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, scale: 1, backgroundColor: "#2E5F4B", duration: 0.35, ease: "back.out(2)" }, 2.7);
-    const c = { v: 1 }; tl.fromTo(c, { v: 1 }, { v: 28, duration: 2.4, ease: "none", onUpdate: () => { document.querySelector("#m-num").textContent = Math.round(c.v); } }, 0.9);
-    tl.fromTo("#m-l2", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.7);
-    tl.fromTo("#m-l3", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 3.0);
-    tl.fromTo("#m-l4", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 3.3);
+    tl.fromTo("#m-l2", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.1);
+    tl.fromTo("#m-l3", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.0);
+    tl.fromTo("#m-l1", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.0);
+    tl.fromTo("#m-w1", { opacity: 0.25, scale: 0.85, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, scale: 1, backgroundColor: "#2E5F4B", duration: 0.35, ease: "back.out(2)" }, 3.8000000000000003);
+    tl.fromTo("#m-w2", { opacity: 0.25, scale: 0.85, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, scale: 1, backgroundColor: "#2E5F4B", duration: 0.35, ease: "back.out(2)" }, 4.4);
+    tl.fromTo("#m-w3", { opacity: 0.25, scale: 0.85, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, scale: 1, backgroundColor: "#2E5F4B", duration: 0.35, ease: "back.out(2)" }, 5.0);
+    tl.fromTo("#m-w4", { opacity: 0.25, scale: 0.85, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, scale: 1, backgroundColor: "#2E5F4B", duration: 0.35, ease: "back.out(2)" }, 5.6);
+    const c = { v: 1 }; tl.fromTo(c, { v: 1 }, { v: 28, duration: 2.4, ease: "none", onUpdate: () => { document.querySelector("#m-num").textContent = Math.round(c.v); } }, 3.6);
+    tl.fromTo("#m-l4", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 4.8);
 
     window.__timelines["method"] = tl;
   </script>
