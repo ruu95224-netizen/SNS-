@@ -1,0 +1,35 @@
+<template>
+  <style>
+@font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Bold.ttf");font-weight:700}
+@font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Black.ttf");font-weight:900}
+#root{position:absolute;inset:0;font-family:"Zen Maru Gothic";color:#F7F3E8}
+.t{position:absolute;left:120px;width:768px;text-align:center;font-weight:900;line-height:1.35}
+.g{color:#8DBBA3}.y{color:#F2C14E}
+.chip{display:inline-block;border:4px solid #8DBBA3;color:#8DBBA3;border-radius:999px;padding:6px 34px;font-weight:900}
+.small{font-weight:700;opacity:.85}
+#h-fig{top:800px;height:440px} #h-fig{width:500px;left:290px}
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+<svg id="h-fig" viewBox="0 0 700 620" style="position:absolute;left:190px;width:700px;height:620px">
+<g stroke="#3B5B82" stroke-width="14" stroke-linecap="round" fill="none">
+<line x1="380" y1="330" x2="640" y2="330"/><line x1="610" y1="330" x2="610" y2="600"/>
+<line x1="150" y1="200" x2="150" y2="420"/><line x1="150" y1="420" x2="320" y2="420"/><line x1="235" y1="420" x2="235" y2="600"/></g>
+<path d="M470 330 L510 230 L610 230 L580 330 Z" fill="#3B5B82"/>
+<g stroke="#F7F3E8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<line x1="210" y1="170" x2="190" y2="400"/>
+<path d="M200 230 L300 300 L450 320"/>
+<path d="M190 400 L360 400 L360 590"/>
+<circle id="h-fig-head" cx="245" cy="110" r="56"/></g></svg>
+<div id="h-day" class="t" style="top:300px;font-size:44px"><span class="chip">DAY 1</span></div>
+<div id="h-l1" class="t" style="top:390px;font-size:70px">首・肩のストレッチを</div>
+<div id="h-l2" class="t" style="top:500px;font-size:80px"><span class="g">30日</span>つづけたら</div>
+<div id="h-l3" class="t y" style="top:620px;font-size:96px">どうなる?</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#h-l3", { scale: 0.85 }, { scale: 1, duration: 0.5, ease: "back.out(3)" }, 0.2);
+    tl.fromTo("#h-fig-head", { x: 0 }, { x: -6, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0.6);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

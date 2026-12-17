@@ -1,0 +1,36 @@
+<template>
+  <style>
+@font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Bold.ttf");font-weight:700}
+@font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Black.ttf");font-weight:900}
+#root{position:absolute;inset:0;font-family:"Zen Maru Gothic";color:#F7F3E8}
+.t{position:absolute;left:120px;width:768px;text-align:center;font-weight:900;line-height:1.35}
+.g{color:#8DBBA3}.y{color:#F2C14E}
+.chip{display:inline-block;border:4px solid #8DBBA3;color:#8DBBA3;border-radius:999px;padding:6px 34px;font-weight:900}
+.small{font-weight:700;opacity:.85}
+#m-row{position:absolute;top:560px;left:120px;width:768px;display:flex;justify-content:space-between}
+.wk{width:170px;height:170px;border-radius:50%;border:6px solid #3B5B82;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:64px;font-weight:900;color:#F7F3E8}
+.wk b{font-size:30px;color:#8DBBA3;font-weight:700}
+  </style>
+  <div id="root" data-composition-id="method" data-width="1080" data-height="1920">
+<div id="m-day" class="t" style="top:300px;font-size:44px"><span class="chip">DAY <span id="m-num">1</span></span></div>
+<div id="m-l1" class="t" style="top:400px;font-size:80px">1日<span class="y">2回</span>・週<span class="y">5日</span></div>
+<div id="m-row"><div id="m-w1" class="wk"><b>WEEK</b>1</div><div id="m-w2" class="wk"><b>WEEK</b>2</div><div id="m-w3" class="wk"><b>WEEK</b>3</div><div id="m-w4" class="wk"><b>WEEK</b>4</div></div>
+<div id="m-l2" class="t" style="top:820px;font-size:56px">ストレッチをした人たちと</div>
+<div id="m-l3" class="t" style="top:905px;font-size:56px">資料を読むだけの人たちを</div>
+<div id="m-l4" class="t g" style="top:990px;font-size:56px">比べました</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#m-l1", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0);
+    tl.fromTo("#m-w1", { opacity: 0.25, scale: 0.85, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, scale: 1, backgroundColor: "#2E5F4B", duration: 0.35, ease: "back.out(2)" }, 1.05);
+    tl.fromTo("#m-w2", { opacity: 0.25, scale: 0.85, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, scale: 1, backgroundColor: "#2E5F4B", duration: 0.35, ease: "back.out(2)" }, 1.6);
+    tl.fromTo("#m-w3", { opacity: 0.25, scale: 0.85, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, scale: 1, backgroundColor: "#2E5F4B", duration: 0.35, ease: "back.out(2)" }, 2.1500000000000004);
+    tl.fromTo("#m-w4", { opacity: 0.25, scale: 0.85, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, scale: 1, backgroundColor: "#2E5F4B", duration: 0.35, ease: "back.out(2)" }, 2.7);
+    const c = { v: 1 }; tl.fromTo(c, { v: 1 }, { v: 28, duration: 2.4, ease: "none", onUpdate: () => { document.querySelector("#m-num").textContent = Math.round(c.v); } }, 0.9);
+    tl.fromTo("#m-l2", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.7);
+    tl.fromTo("#m-l3", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 3.0);
+    tl.fromTo("#m-l4", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 3.3);
+
+    window.__timelines["method"] = tl;
+  </script>
+</template>

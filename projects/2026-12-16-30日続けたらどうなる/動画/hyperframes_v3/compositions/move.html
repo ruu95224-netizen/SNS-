@@ -1,0 +1,39 @@
+<template>
+  <style>
+@font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Bold.ttf");font-weight:700}
+@font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Black.ttf");font-weight:900}
+#root{position:absolute;inset:0;font-family:"Zen Maru Gothic";color:#F7F3E8}
+.t{position:absolute;left:120px;width:768px;text-align:center;font-weight:900;line-height:1.35}
+.g{color:#8DBBA3}.y{color:#F2C14E}
+.chip{display:inline-block;border:4px solid #8DBBA3;color:#8DBBA3;border-radius:999px;padding:6px 34px;font-weight:900}
+.small{font-weight:700;opacity:.85}
+#v-fig{top:440px}
+  </style>
+  <div id="root" data-composition-id="move" data-width="1080" data-height="1920">
+<div id="v-l0" class="t small" style="top:300px;font-size:44px">たとえば</div>
+<div id="v-l1" class="t" style="top:360px;font-size:62px">首を横に、ゆっくり倒す</div>
+<svg id="v-fig" viewBox="0 0 700 700" style="position:absolute;left:190px;width:700px;height:700px">
+<g stroke="#3B5B82" stroke-width="14" stroke-linecap="round" fill="none"><line x1="200" y1="520" x2="500" y2="520"/><line x1="230" y1="520" x2="230" y2="690"/><line x1="470" y1="520" x2="470" y2="690"/></g>
+<ellipse id="v-fig-glow" cx="400" cy="240" rx="70" ry="45" fill="#8DBBA3" opacity="0"/>
+<g stroke="#F7F3E8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<line x1="350" y1="230" x2="350" y2="500"/>
+<path d="M350 280 L260 400 L300 500"/><path d="M350 280 L440 400 L400 500"/>
+<path d="M350 500 L270 510 L270 680"/><path d="M350 500 L430 510 L430 680"/>
+<g id="v-fig-head"><line x1="350" y1="230" x2="350" y2="200"/><circle cx="350" cy="140" r="60"/></g></g></svg>
+<div id="v-l2" class="t" style="top:1165px;font-size:56px"><span class="g">痛くない範囲</span>で、反対側も</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#v-l0", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0);
+    tl.fromTo("#v-l1", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.2);
+    tl.fromTo("#v-fig-head", { rotation: 0, svgOrigin: "350 230" }, { rotation: -24, svgOrigin: "350 230", duration: 1.4, ease: "power2.inOut" }, 0.9);
+    tl.fromTo("#v-fig-glow", { opacity: 0 }, { opacity: 0.5, duration: 0.6 }, 1.8);
+    tl.to("#v-fig-head", { rotation: 0, svgOrigin: "350 230", duration: 1.0, ease: "power2.inOut" }, 3.6);
+    tl.to("#v-fig-glow", { opacity: 0, duration: 0.5 }, 3.6);
+    tl.to("#v-fig-head", { rotation: 24, svgOrigin: "350 230", duration: 1.4, ease: "power2.inOut" }, 4.8);
+    tl.to("#v-fig-head", { rotation: 0, svgOrigin: "350 230", duration: 1.0, ease: "power2.inOut" }, 6.8);
+    tl.fromTo("#v-l2", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.4);
+
+    window.__timelines["move"] = tl;
+  </script>
+</template>

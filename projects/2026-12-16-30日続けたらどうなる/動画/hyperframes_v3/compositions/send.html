@@ -1,0 +1,29 @@
+<template>
+  <style>
+@font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Bold.ttf");font-weight:700}
+@font-face{font-family:"Zen Maru Gothic";src:url("assets/fonts/ZenMaruGothic-Black.ttf");font-weight:900}
+#root{position:absolute;inset:0;font-family:"Zen Maru Gothic";color:#F7F3E8}
+.t{position:absolute;left:120px;width:768px;text-align:center;font-weight:900;line-height:1.35}
+.g{color:#8DBBA3}.y{color:#F2C14E}
+.chip{display:inline-block;border:4px solid #8DBBA3;color:#8DBBA3;border-radius:999px;padding:6px 34px;font-weight:900}
+.small{font-weight:700;opacity:.85}
+
+  </style>
+  <div id="root" data-composition-id="send" data-width="1080" data-height="1920">
+<div id="e-l1" class="t" style="top:420px;font-size:70px">首がつらい人に</div>
+<div id="e-l2" class="t y" style="top:530px;font-size:72px">送ってあげてください</div>
+<div id="e-l3" class="t small" style="top:760px;font-size:46px">次回:座りっぱなしを</div>
+<div id="e-l4" class="t small" style="top:830px;font-size:46px">区切ったら、どうなる?</div>
+<div id="e-l5" class="t g" style="top:1060px;font-size:48px">理学療法士ruru</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#e-l1", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0);
+    tl.fromTo("#e-l2", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(3)" }, 0.4);
+    tl.fromTo("#e-l3", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.4);
+    tl.fromTo("#e-l4", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.6);
+    tl.fromTo("#e-l5", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.2);
+
+    window.__timelines["send"] = tl;
+  </script>
+</template>
