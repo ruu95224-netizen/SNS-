@@ -101,7 +101,7 @@ up("#n-l1",0.1)+up("#n-l2",0.9)+up("#n-l3",2.6)+up("#n-l4",3.4)))
 S.append(("move",10.1,f'''<div id="v-l0" class="t small" style="top:300px;font-size:44px">やり方の一例・痛くない範囲で</div>
 <div id="v-l1" class="t" style="top:360px;font-size:58px">首を横に、ゆっくり倒す</div>
 {fig_front("v-fig")}
-<div id="v-hold" class="t" style="top:1000px;font-size:46px"><span class="chip">目安20秒ほど・左右とも</span></div>
+<div id="v-hold" class="t" style="top:1000px;font-size:46px"><span class="chip">20秒以上・左右とも</span></div>
 <div id="v-l2" class="t" style="top:1100px;font-size:52px"><span class="g">肩は下げたまま</span></div>
 <div id="v-l3" class="t" style="top:1175px;font-size:52px">息は止めずに</div>''',
 "#v-fig{top:430px !important;left:260px !important;width:560px !important;height:560px !important}",
