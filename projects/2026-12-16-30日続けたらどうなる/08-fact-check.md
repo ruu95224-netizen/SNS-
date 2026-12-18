@@ -73,3 +73,22 @@
 
 - 12/18 追記:本人の判断で秒数を「30秒」に変更。「20秒以上」(E2・確認済み)の範囲内なので、出典との食い違いはない。
 - 「30秒」そのものの根拠は Bandy WD, Irion JM, Briggler M. Phys Ther 1997;77:1090-6(e-ヘルスネットの参考文献)。30秒が15秒より伸び、60秒と差がなかったという内容は**記憶にもとづくもので要確認**(PubMedが開けないため)。動画では「30秒が効く」とは言っていない。
+
+
+---
+
+## 論文の要約の照合(2026-12-18 完了)
+
+本人が PubMed(https://pubmed.ncbi.nlm.nih.gov/25780258/)の要約をスマホで撮って送ってくれたもので照合した。
+
+| # | 動画・説明文の内容 | 要約の記載 | 判定 |
+|---|---|---|---|
+| 1 | 首の痛みがある事務職96人 | "A total of 96 subjects with moderate-to-severe neck pain (visual analogue score ≥5/10) for ≥3 months"、題名に "office workers with neck pain" | **一致**。説明文は「3か月以上つづく、中くらい以上の首の痛み」と詳しくした |
+| 2 | 1日2回・週5日・4週間 | "two times/day, five days/week during four weeks" | **一致** |
+| 3 | 全員が資料を読み、片方だけがストレッチ | "All participants received an informative brochure ... The treatment group received the additional instruction to perform neck and around shoulder stretching exercises" | **一致** |
+| 4 | ストレッチのほうが首の痛みが平均で約1.4点多く下がった(10点満点) | "When compared between groups, the magnitude of improvement was significantly greater in the treatment group than in the control group (-1.4; 95% CI: -2.2, -0.7 for visual analogue scale" | **一致**。−1.4はグループ間の差(下がり幅の差)なので「多く下がった」で正しい |
+
+- 研究の場:外来(An outpatient setting)。動画では触れていない(問題なし)
+- 要約の結論は "can decrease neck and shoulder pain" だが、動画・説明文では「差が出た」「平均の話」にとどめ、効果を言い切っていない
+- 出典:要約の画面では著者が「Tunwattanapong ほか」、掲載誌が Clin Rehabil 2016 Jan のみ確認できた。巻・ページは画面に出ていないため、説明文の出典は確認できた範囲(著者ほか・年・誌名・PubMed ID)に直した
+- これで「論文の要約の照合」の公開条件は満たした
