@@ -8,5 +8,5 @@ with VoiceModelFile.open(str(V/'core/vvm-repo/vvms/15.vvm')) as m: syn.load_voic
 for i,t in enumerate(lines,1):
     q=syn.create_audio_query(t,13)
     print(i,'/'.join(''.join(m.text for m in ap.moras) for ap in q.accent_phrases))
-    q.speed_scale=1.15
+    q.speed_scale=(1.05 if i==8 else 1.15)
     Path(f'voice/v{i}.wav').write_bytes(syn.synthesis(q,13))
