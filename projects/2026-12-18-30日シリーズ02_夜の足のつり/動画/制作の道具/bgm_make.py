@@ -1,6 +1,6 @@
 import numpy as np
 from scipy.io import wavfile
-SR=44100; BPM=84; beat=60/BPM; DUR=62.7
+SR=44100; BPM=84; beat=60/BPM; DUR=66.5
 def hz(n): return 440*2**((n-69)/12)
 def note(f,dur,vol=.3,decay=3,harm=((1,1),(2,.35),(3,.12),(4,.04))):
     t=np.arange(int(SR*dur))/SR
