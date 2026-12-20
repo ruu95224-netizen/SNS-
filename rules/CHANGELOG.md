@@ -14,3 +14,4 @@
 | 2026-11-22 | 構成の型を「1本完結リール × ゆるいシリーズ」に変更（brand.md、approval.md、reel-production、planning-meeting、00・07・08・11・12・23、templates/script.md） | 第1回企画会議の決定（本人承認） |
 | 2026-11-22 | 初版作成（brand／tone／ng-expressions／ng-planning／evidence／metrics／approval） | 設計書 `docs/superpowers/specs/2026-11-22-instagram-ai-team-design.md` に基づく |
 | 2026-12-07 | brand.md：Threadsの投稿時刻を「11時ごろに予約投稿」→「月〜金21時・土15時・日7時」（12/14週から試す） | 11/30週の数字で、よく見られている時間と11時がずれていた（本人承認「時間変えようか」） |
+| 2026-12-20 | brand.md：Threadsで腰痛の話を入れはじめる(週2本くらい、12/21週から)。12/21週は木・土の2本を腰痛に差し替え | 本人の指示「今週から腰痛のやつも入れてこうかな。2本ぐらい」 |
